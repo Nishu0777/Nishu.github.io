@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+</head>
+<body>
+<title>Aashlesh Reddy portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Aashlesh Reddy, a cloud and DevOps engineer. Dark neon single page with an animated deploy pipeline, projects, experience, certifications, research and contact links.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* layout: hero with live pipeline, then projects as pipelines, log-style experience, proof, stack, contact */
+:root{color-scheme:dark;--bg:#090714;--panel:#120f24;--line:#2a2450;--fg:#eeeaff;--dim:#a49dc8;--cyan:#35e6ff;--pink:#ff4fd8;--ok:#5dffb0;
+--d:'Chakra Petch',sans-serif;--b:'Manrope',system-ui,sans-serif;--m:'JetBrains Mono',monospace}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--b);
+background-image:linear-gradient(rgba(53,230,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(53,230,255,.05) 1px,transparent 1px);background-size:44px 44px}
+.w{max-width:1000px;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:var(--cyan)}:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:20px;font:13px var(--m)}
+nav b{color:var(--pink)}nav div{display:flex;flex-wrap:wrap;gap:18px}nav a{color:var(--dim);text-decoration:none}nav a:hover{color:var(--cyan)}
+header{padding-block:64px 24px}
+.who{font:13px var(--m);color:var(--ok);margin:0 0 16px}
+h1{font:700 clamp(2.5rem,8vw,5.4rem)/1.02 var(--d);margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 24px rgba(53,230,255,.6)}
+header p.lead{max-width:58ch;color:var(--dim);font-size:1.1rem}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{font:600 14px var(--m);padding:12px 20px;border:1px solid var(--cyan);color:var(--cyan);text-decoration:none;background:none;cursor:pointer}
+.btn:hover{box-shadow:0 0 22px rgba(53,230,255,.45)}
+.btn.p{background:var(--pink);border-color:var(--pink);color:var(--bg)}.btn.p:hover{box-shadow:0 0 28px rgba(255,79,216,.6)}
+.run{margin-top:56px;border:1px solid var(--line);background:var(--panel);padding:20px;box-shadow:0 0 60px rgba(255,79,216,.12)}
+.run-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:12px var(--m);color:var(--dim);margin-bottom:18px}
+.stages{display:flex;flex-wrap:wrap;gap:10px}
+.st{flex:1 1 120px;min-width:0;border:1px solid var(--line);padding:12px;font:600 13px var(--m);transition:.3s}
+.st small{display:block;font-weight:400;color:var(--dim)}
+.st.on{border-color:var(--pink);box-shadow:0 0 20px rgba(255,79,216,.5)}
+.st.done{border-color:var(--ok)}.st.done small{color:var(--ok)}
+section{padding-block:72px 0;scroll-margin-top:16px}
+h2{font:700 2rem var(--d);margin:0 0 28px}
+h3{font:600 1.3rem/1.3 var(--d);margin:0 0 8px}
+.proj{background:var(--panel);border:1px solid var(--line);padding:28px;margin-bottom:24px;transition:border-color .25s,box-shadow .25s}
+.proj:hover{border-color:var(--cyan);box-shadow:0 0 36px rgba(53,230,255,.18)}
+.proj p{color:var(--dim);max-width:68ch}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0;font:12px var(--m)}
+.flow span{border:1px solid var(--pink);padding:6px 10px}.flow i{font-style:normal;color:var(--cyan)}
+ul{padding-left:18px;margin:0;color:var(--dim)}li{margin-bottom:6px}li::marker{color:var(--cyan)}
+.tags{font:12px/2 var(--m);color:var(--cyan);margin:18px 0 0}
+.job{display:grid;grid-template-columns:190px 1fr;gap:24px;padding-block:24px;border-top:1px solid var(--line)}
+.job>*{min-width:0}.when{font:12px var(--m);color:var(--dim)}
+.nums{display:flex;flex-wrap:wrap;gap:36px;margin:0 0 16px}
+.nums div{font:12px var(--m);color:var(--dim)}.nums b{display:block;font:700 2.2rem var(--d);color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cell{border:1px solid var(--line);background:var(--panel);padding:22px;min-width:0;overflow-wrap:anywhere}
+.cell p{margin:0 0 8px;color:var(--dim)}
+.wide{grid-column:1/-1}
+footer{padding-block:96px 48px}
+footer h2{font-size:clamp(2rem,6vw,3.6rem)}
+.mail{font:600 clamp(.95rem,3.5vw,1.4rem) var(--m);overflow-wrap:anywhere;user-select:all}
+footer .end{font:12px var(--m);color:var(--dim);margin-top:64px}
+@media(max-width:640px){.job,.grid{grid-template-columns:1fr}.job{gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+<nav class="w"><b>aashlesh@cloud:~$</b><div><a href="#work">projects</a><a href="#exp">experience</a><a href="#proof">certs</a><a href="#hi">contact</a></div></nav>
+<main class="w">
+<header>
+<p class="who">Aashlesh Reddy · Associate Software Engineer at Accenture</p>
+<h1>I build clouds that <em>deploy themselves.</em></h1>
+<p class="lead">Azure data engineering at work. Terraform, Kubernetes and CI/CD pipelines in my own projects. Microsoft Certified DevOps Engineer Expert.</p>
+<div class="btns"><a class="btn p" href="#work">See the projects</a><a class="btn" href="https://github.com/Nishu0777" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/aashlesh-reddy-kommidi-3b5a2124a/" target="_blank" rel="noopener">LinkedIn</a></div>
+<div class="run">
+<div class="run-h"><span>how I ship (animation)</span><button class="btn" id="again" style="padding:4px 12px;font-size:12px">Run again</button></div>
+<div class="stages">
+<div class="st done">provision<small>Terraform</small></div>
+<div class="st done">build<small>Docker</small></div>
+<div class="st done">test<small>Azure DevOps</small></div>
+<div class="st done">deploy<small>AKS + Helm</small></div>
+<div class="st done">observe<small>Prometheus + Grafana</small></div>
+</div></div>
+</header>
+
+<section id="work"><h2>Projects</h2>
+<article class="proj"><h3>Azure DevOps automation and Kubernetes deployment platform</h3>
+<p>Infrastructure, pipelines and monitoring for a containerized microservices app on Azure.</p>
+<div class="flow"><span>Terraform</span><i>→</i><span>Azure DevOps YAML</span><i>→</i><span>Docker</span><i>→</i><span>AKS</span><i>→</i><span>Grafana</span></div>
+<ul><li>Reusable Terraform modules with remote state and per-environment config</li><li>Pipelines that build, test, containerize and deploy to AKS</li><li>Health checks, rolling updates, automated validation and rollback</li><li>Metrics, dashboards and alerts in Prometheus and Grafana</li></ul>
+<p class="tags">Azure / Terraform / Azure DevOps / Docker / Kubernetes / Helm / Linux / Bash</p></article>
+<article class="proj"><h3>Cloud-native task management platform</h3>
+<p>A team Kanban app with real-time updates, split into Go and Python services on AWS.</p>
+<div class="flow"><span>React</span><i>→</i><span>Go API</span><i>→</i><span>Python workers</span><i>→</i><span>AWS</span></div>
+<ul><li>Go core API for tasks, users and authentication, with WebSocket updates</li><li>Python service for reminders, keyword-based auto-tagging and reports</li><li>React drag-and-drop board</li><li>AWS design covering containers, RDS, S3 with CloudFront, Cognito and CloudWatch</li></ul>
+<p class="tags">Go / Python / React / WebSockets / AWS</p></article>
+</section>
+
+<section id="exp"><h2>Experience</h2>
+<div class="job"><div class="when">Apr 2026 – present</div><div><h3>Associate Software Engineer, Accenture</h3><p>Microsoft Azure Data Engineer role. Certified in <a href="https://drive.google.com/file/d/1kFlMBr6vjS6eWpDWFrDv1bVQgxZ_C_Ag/view?usp=sharing" target="_blank" rel="noopener">Generative AI fluency</a> and <a href="https://drive.google.com/file/d/19gfk2brFWPnM3JJDL-Jlnv_AV1RlD2qs/view?usp=sharing" target="_blank" rel="noopener">Inside Agentic AI frameworks</a>.</p></div></div>
+<div class="job"><div class="when">Apr 2025 – Dec 2025</div><div><h3>IT Intern, Highlake Technology</h3>
+<div class="nums"><div><b>8 h</b>saved per week by scripting</div><div><b>20%</b>better issue resolution rate</div><div><b>15%</b>less new-hire downtime</div></div>
+<ul><li>Automated repetitive IT tasks in Python, PowerShell and Bash</li><li>Supported on-premise to cloud migration across AWS, Azure and GCP</li><li>Handled firewall rules, patching, troubleshooting and database upkeep</li></ul></div></div>
+<div class="job"><div class="when">2021 – 2025</div><div><h3>B.Tech, Computer Science Engineering</h3><p>Vaagdevi College of Engineering</p></div></div>
+</section>
+
+<section id="proof"><h2>Certifications and research</h2><div class="grid">
+<div class="cell"><h3>DevOps Engineer Expert</h3><p>Microsoft Certified</p><a href="https://learn.microsoft.com/api/credentials/share/en-gb/AashleshreddyKommidi-3605/3E797A8E2F98D625?sharingId=693C8ADD65FE0906" target="_blank" rel="noopener">View credential</a></div>
+<div class="cell"><h3>Azure Administrator Associate</h3><p>Microsoft Certified</p><a href="https://learn.microsoft.com/api/credentials/share/en-gb/AashleshreddyKommidi-3605/63251A0C1C492D23?sharingId=693C8ADD65FE0906" target="_blank" rel="noopener">View credential</a></div>
+<div class="cell wide"><h3>Machine Learning and AI in Robotics: The Future of Digital Advancements</h3><p>Peer-reviewed paper in Nanotechnology Perceptions, 2025</p><a href="https://nano-ntp.com/index.php/nano/article/view/4557" target="_blank" rel="noopener">Read the paper</a></div>
+</div></section>
+
+<section><h2>Stack</h2><div class="grid">
+<div class="cell"><h3>Cloud and DevOps</h3><p>Azure, AWS (basic), Terraform, Docker, Kubernetes, Helm, Azure DevOps</p></div>
+<div class="cell"><h3>Code</h3><p>Python, Java, C, SQL, React</p></div>
+<div class="cell"><h3>Observability and tools</h3><p>Prometheus, Grafana, Linux, Git, GitHub</p></div>
+<div class="cell"><h3>AI development</h3><p>Claude, GitHub Copilot, Vercel SDK</p></div>
+</div></section>
+
+<footer id="hi"><h2>Got something to ship?</h2>
+<p class="mail" id="em">aashleshkommidi1@gmail.com</p>
+<button class="btn p" id="copy">Copy email</button>
+<p class="end">Kommidi Aashlesh Reddy</p></footer>
+</main>
+<script>
+const s=[...document.querySelectorAll('.st')];let t=[];
+function run(){t.forEach(clearTimeout);t=[];s.forEach(e=>e.className='st');
+s.forEach((e,i)=>{t.push(setTimeout(()=>e.className='st on',i*700),setTimeout(()=>e.className='st done',(i+1)*700))})}
+document.getElementById('again').onclick=run;
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)run();
+const c=document.getElementById('copy');
+c.onclick=()=>{const f=()=>{getSelection().selectAllChildren(document.getElementById('em'));c.textContent='Selected, now copy it'};
+try{navigator.clipboard.writeText('aashleshkommidi1@gmail.com').then(()=>c.textContent='Copied',f)}catch(e){f()}};
+</script>
+</body>
+</html>
