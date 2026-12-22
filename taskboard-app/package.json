@@ -1,0 +1,1 @@
+{"name":"taskboard","private":true,"type":"module","scripts":{"dev":"vite","test":"node --test","build":"vite build"},"dependencies":{"react":"^18.3.1","react-dom":"^18.3.1"},"devDependencies":{"vite":"^6.4.6"}}

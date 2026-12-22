@@ -87,11 +87,12 @@ footer .end{font:12px var(--m);color:var(--dim);margin-top:64px}
 <div class="flow"><span>Terraform</span><i>→</i><span>Azure DevOps YAML</span><i>→</i><span>Docker</span><i>→</i><span>AKS</span><i>→</i><span>Grafana</span></div>
 <ul><li>Reusable Terraform modules with remote state and per-environment config</li><li>Pipelines that build, test, containerize and deploy to AKS</li><li>Health checks, rolling updates, automated validation and rollback</li><li>Metrics, dashboards and alerts in Prometheus and Grafana</li></ul>
 <p class="tags">Azure / Terraform / Azure DevOps / Docker / Kubernetes / Helm / Linux / Bash</p></article>
-<article class="proj"><h3>Cloud-native task management platform</h3>
-<p>A team Kanban app with real-time updates, split into Go and Python services on AWS.</p>
-<div class="flow"><span>React</span><i>→</i><span>Go API</span><i>→</i><span>Python workers</span><i>→</i><span>AWS</span></div>
-<ul><li>Go core API for tasks, users and authentication, with WebSocket updates</li><li>Python service for reminders, keyword-based auto-tagging and reports</li><li>React drag-and-drop board</li><li>AWS design covering containers, RDS, S3 with CloudFront, Cognito and CloudWatch</li></ul>
-<p class="tags">Go / Python / React / WebSockets / AWS</p></article>
+<article class="proj"><h3>Task management board</h3>
+<p>A React Kanban board with drag-and-drop. Tasks are saved in your browser.</p>
+<div class="flow"><span>React</span><i>→</i><span>auto-tagging</span><i>→</i><span>weekly summary</span></div>
+<ul><li>Drag cards between columns, or use the arrow buttons</li><li>Tags tasks automatically from keywords in the title</li><li>Planned next: Go API, Python worker and AWS deployment</li></ul>
+<p class="tags">React / JavaScript / Vite</p>
+<p><a href="taskboard/">Try the live demo</a></p></article>
 </section>
 
 <section id="exp"><h2>Experience</h2>
