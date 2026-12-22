@@ -1,0 +1,1 @@
+{"name":"chess-app","private":true,"type":"module","scripts":{"test":"node --test","build":"esbuild src/main.js --bundle --minify --format=iife --outfile=../chess/chess.js"},"dependencies":{"chess.js":"^1.0.0"},"devDependencies":{"esbuild":"^0.25.0"}}

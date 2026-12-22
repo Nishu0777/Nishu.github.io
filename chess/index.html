@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chess vs bot</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#090714;color:#eeeaff;font:16px/1.5 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:24px 16px}a{color:#35e6ff}
+h1{color:#35e6ff;text-shadow:0 0 24px #35e6ff88;margin:12px 0}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:1px solid #ff4fd8;box-shadow:0 0 40px #ff4fd855}
+#board button{aspect-ratio:1;border:0;padding:0;font-size:min(9vw,44px);line-height:1;cursor:pointer;min-width:0}
+.light{background:#3a3266}.dark{background:#171231}
+[data-side=w]{color:#35e6ff}[data-side=b]{color:#ff4fd8}
+#board .last{box-shadow:inset 0 0 0 2px #a49dc8}#board .picked{box-shadow:inset 0 0 0 3px #5dffb0}
+#board .target{background-image:radial-gradient(circle,#5dffb0aa 18%,transparent 20%)}
+#new{margin-top:12px;background:#ff4fd8;border:0;color:#090714;font:700 15px system-ui;padding:10px 18px;cursor:pointer}
+</style></head><body><main>
+<a href="../">← Portfolio</a><h1>Chess vs bot</h1>
+<p id="status" role="status"></p><div id="board"></div>
+<button id="new">New game</button>
+<script src="chess.js"></script>
+</main></body></html>
